@@ -63,7 +63,7 @@ func (s *Scheduler) TickSLA(now time.Time) {
 				continue
 			}
 			if wo.AlarmLevel == domain.AlarmLevelHigh && !wo.SLABreached {
-				if dl := wo.ArrivalDeadline(); !dl.IsZero() && now.After(dl) {
+				if dl := wo.ArrivalDeadline(); !dl.IsZero() && !now.Before(dl) {
 					wo.SLABreached = true
 					wo.Version++
 					wo.History = append(wo.History, domain.WorkOrderEvent{
